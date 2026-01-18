@@ -4,11 +4,8 @@ This Terraform configuration deploys a secure, enterprise-grade AI platform usin
 
 ## 🏗️ Architecture
 
-```
-Internal Apps → APIM (Private VNet) → AI Foundry Hub (Private Endpoint)
-                  ↓
-            Monitoring & Analytics
-```
+![Architecture Diagram](./APIM%20for%20Foundry.drawio.png)
+
 
 ### Key Features
 
