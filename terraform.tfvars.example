@@ -1,0 +1,37 @@
+# Copy this file to terraform.tfvars and fill in your values
+# DO NOT commit terraform.tfvars to version control
+
+# Environment Configuration
+env      = "dev"
+location = "uksouth"
+
+# Azure Entra (AD) Configuration
+tenant_id = "12345678-1234-1234-1234-123456789abc"  # Your Azure tenant ID
+
+# AI Foundry Configuration
+foundry_hub_endpoint    = "my-foundry-hub.openai.azure.com"
+ai_foundry_resource_id  = "/subscriptions/12345678-1234-1234-1234-123456789abc/resourceGroups/rg-ai-foundry/providers/Microsoft.MachineLearningServices/workspaces/my-foundry-hub"
+
+# Network Configuration
+apim_subnet_id        = "/subscriptions/12345678-1234-1234-1234-123456789abc/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-main/subnets/snet-apim"
+internal_subnet_cidr  = "10.0.1.0/24"  # Your internal network CIDR
+
+# APIM Configuration (Optional - defaults provided)
+apim_sku        = "Premiumv2_1"
+publisher_name  = "L-W Tech AI Platform"
+publisher_email = "platform@l-w.tech"
+
+# Rate Limiting (Optional - defaults provided)
+rate_limit_calls  = 1000    # calls per minute per IP
+rate_limit_period = 60      # seconds
+quota_calls       = 50000   # calls per day per subscription
+quota_period      = 86400   # seconds (1 day)
+
+# Tags (Optional)
+tags = {
+  Project     = "AI Platform"
+  Environment = "Development"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Engineering"
+  Owner       = "platform-team@l-w.tech"
+}
