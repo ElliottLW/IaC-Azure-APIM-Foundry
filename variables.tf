@@ -26,57 +26,60 @@ variable "tenant_id" {
   }
 }
 
-# AI Foundry Configuration
-variable "foundry_hub_endpoint" {
-  type        = string
-  description = "AI Foundry hub endpoint (e.g., my-foundry.openai.azure.com)"
-
-  validation {
-    condition     = can(regex("^[a-z0-9-]+\\..*\\.azure\\.com$", var.foundry_hub_endpoint))
-    error_message = "Must be a valid Azure AI Foundry endpoint"
-  }
-}
-
-variable "ai_foundry_resource_id" {
-  type        = string
-  description = "Full Azure resource ID of AI Foundry hub for RBAC assignment"
-
-  validation {
-    condition     = can(regex("^/subscriptions/.+/resourceGroups/.+/providers/.+", var.ai_foundry_resource_id))
-    error_message = "Must be a valid Azure resource ID"
-  }
-}
-
 # Network Configuration
-variable "apim_subnet_id" {
+variable "vnet_address_space" {
   type        = string
-  description = "Subnet ID for APIM VNet integration (minimum /27 required)"
+  description = "Address space for the virtual network"
+  default     = "10.0.0.0/16"
 
   validation {
-    condition     = can(regex("^/subscriptions/.+/virtualNetworks/.+/subnets/.+", var.apim_subnet_id))
-    error_message = "Must be a valid Azure subnet resource ID"
+    condition     = can(cidrhost(var.vnet_address_space, 0))
+    error_message = "Must be a valid CIDR block"
   }
 }
 
-variable "internal_subnet_cidr" {
+variable "apim_subnet_cidr" {
   type        = string
-  description = "Internal subnet CIDR for IP filtering (allowed traffic source)"
+  description = "CIDR block for APIM subnet (minimum /27 required for Premium SKU)"
+  default     = "10.0.1.0/27"
 
   validation {
-    condition     = can(cidrhost(var.internal_subnet_cidr, 0))
-    error_message = "Must be a valid CIDR block (e.g., 10.0.0.0/24)"
+    condition     = can(cidrhost(var.apim_subnet_cidr, 0))
+    error_message = "Must be a valid CIDR block"
+  }
+}
+
+variable "foundry_subnet_cidr" {
+  type        = string
+  description = "CIDR block for AI Foundry subnet"
+  default     = "10.0.2.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.foundry_subnet_cidr, 0))
+    error_message = "Must be a valid CIDR block"
+  }
+}
+
+variable "workloads_subnet_cidr" {
+  type        = string
+  description = "CIDR block for workloads/clients subnet"
+  default     = "10.0.3.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.workloads_subnet_cidr, 0))
+    error_message = "Must be a valid CIDR block"
   }
 }
 
 # API Management Configuration
 variable "apim_sku" {
   type        = string
-  description = "APIM SKU name (Premiumv2 recommended for VNet support)"
-  default     = "Premiumv2_1"
+  description = "APIM SKU name (Developer_1 for testing with External VNet, Premiumv2_1 for production with Internal VNet)"
+  default     = "Developer_1"
 
   validation {
     condition     = can(regex("^(Developer|Premium|Premiumv2)_[0-9]+$", var.apim_sku))
-    error_message = "Must be a valid APIM SKU (e.g., Premiumv2_1, Premium_1)"
+    error_message = "Must be a valid APIM SKU (e.g., Developer_1, Premiumv2_1, Premium_1)"
   }
 }
 
@@ -120,6 +123,43 @@ variable "quota_period" {
   type        = number
   description = "Quota renewal period in seconds (86400 = 1 day)"
   default     = 86400
+}
+
+# Azure OpenAI Model Deployments
+variable "gpt4o_deployment_name" {
+  type        = string
+  description = "Deployment name for GPT-4 model"
+  default     = "gpt-4"
+}
+
+variable "gpt4o_model_version" {
+  type        = string
+  description = "Model version for GPT-4 turbo"
+  default     = "turbo-2024-04-09"
+}
+
+variable "gpt4o_capacity" {
+  type        = number
+  description = "TPM (tokens per minute) capacity for GPT-4 (in thousands)"
+  default     = 10
+}
+
+variable "gpt4o_mini_deployment_name" {
+  type        = string
+  description = "Deployment name for GPT-3.5-turbo model"
+  default     = "gpt-35-turbo"
+}
+
+variable "gpt4o_mini_model_version" {
+  type        = string
+  description = "Model version for GPT-3.5-turbo"
+  default     = "0125"
+}
+
+variable "gpt4o_mini_capacity" {
+  type        = number
+  description = "TPM (tokens per minute) capacity for GPT-3.5-turbo (in thousands)"
+  default     = 10
 }
 
 # Tags

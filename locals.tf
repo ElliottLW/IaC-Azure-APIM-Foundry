@@ -10,7 +10,7 @@ locals {
     {
       Environment = var.env
       Deployment  = "Terraform"
-      Repository  = "IaC-Azure-APIM-Foundry"
+      Repository  = "ElliottLW/IaC-Azure-APIM-Foundry"
     }
   )
 
