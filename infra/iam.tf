@@ -26,11 +26,11 @@ resource "azurerm_role_assignment" "apim_to_logs" {
   ]
 }
 
-# Grant AI Foundry Hub access to Azure OpenAI (commented out - ML workspace disabled)
- resource "azurerm_role_assignment" "foundry_to_openai" {
-   scope                = azurerm_cognitive_account.openai.id
-   role_definition_name = "Cognitive Services OpenAI User"
-   principal_id         = azurerm_machine_learning_workspace.foundry_hub.identity[0].principal_id
+# Grant AI Foundry account access to Azure OpenAI
+resource "azurerm_role_assignment" "foundry_to_openai" {
+  scope                = azurerm_cognitive_account.openai.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = azurerm_cognitive_account.foundry.identity[0].principal_id
 
-   skip_service_principal_aad_check = true
- }
+  skip_service_principal_aad_check = true
+}

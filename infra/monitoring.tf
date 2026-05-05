@@ -19,14 +19,3 @@ resource "azurerm_application_insights" "apim_insights" {
 
   tags = local.common_tags
 }
-
-# Application Insights for AI Foundry
-resource "azurerm_application_insights" "foundry" {
-  name                = "appi-foundry-${var.env}"
-  location            = azurerm_resource_group.lw_ai_platform.location
-  resource_group_name = azurerm_resource_group.lw_ai_platform.name
-  workspace_id        = azurerm_log_analytics_workspace.apim_logs.id
-  application_type    = "web"
-
-  tags = local.common_tags
-}

@@ -1,4 +1,7 @@
 # Provider Configuration
+# subscription_id is intentionally omitted here — it is supplied via the
+# ARM_SUBSCRIPTION_ID environment variable in CI (GitHub Actions OIDC)
+# and via `az login` locally.
 provider "azurerm" {
   features {
     resource_group {
@@ -10,9 +13,11 @@ provider "azurerm" {
       recover_soft_deleted         = true
     }
   }
-
-  subscription_id = "86a1d32d-b0bb-42bf-a08d-b1eb8aa7a774"
 }
+
+provider "azapi" {}
+
+provider "random" {}
 
 # Resource Group
 resource "azurerm_resource_group" "lw_ai_platform" {

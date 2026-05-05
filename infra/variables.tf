@@ -128,38 +128,45 @@ variable "quota_period" {
 # Azure OpenAI Model Deployments
 variable "gpt4o_deployment_name" {
   type        = string
-  description = "Deployment name for GPT-4 model"
-  default     = "gpt-4"
-}
-
-variable "gpt4o_model_version" {
-  type        = string
-  description = "Model version for GPT-4 turbo"
-  default     = "turbo-2024-04-09"
+  description = "Deployment name for the GPT-4o model"
+  default     = "gpt-4o"
 }
 
 variable "gpt4o_capacity" {
   type        = number
-  description = "TPM (tokens per minute) capacity for GPT-4 (in thousands)"
+  description = "TPM (tokens per minute) capacity for GPT-4o (in thousands)"
   default     = 10
 }
 
 variable "gpt4o_mini_deployment_name" {
   type        = string
-  description = "Deployment name for GPT-3.5-turbo model"
-  default     = "gpt-35-turbo"
-}
-
-variable "gpt4o_mini_model_version" {
-  type        = string
-  description = "Model version for GPT-3.5-turbo"
-  default     = "0125"
+  description = "Deployment name for the GPT-4o-mini model"
+  default     = "gpt-4o-mini"
 }
 
 variable "gpt4o_mini_capacity" {
   type        = number
-  description = "TPM (tokens per minute) capacity for GPT-3.5-turbo (in thousands)"
+  description = "TPM (tokens per minute) capacity for GPT-4o-mini (in thousands)"
   default     = 10
+}
+
+# AI Agent
+variable "agent_name" {
+  type        = string
+  description = "Name of the AI Foundry agent"
+  default     = "lw-ai-agent"
+}
+
+variable "agent_description" {
+  type        = string
+  description = "Description of the AI Foundry agent"
+  default     = "L-W Tech AI assistant agent"
+}
+
+variable "agent_instructions" {
+  type        = string
+  description = "System instructions (system prompt) for the agent"
+  default     = "You are a helpful AI assistant for L-W Tech. Answer questions clearly and concisely."
 }
 
 # Tags
